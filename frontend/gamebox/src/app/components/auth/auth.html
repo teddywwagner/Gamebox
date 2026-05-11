@@ -1,0 +1,85 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-tabs">
+      <button type="button" [class.active]="mode === 'login'" (click)="setMode('login')">Login</button>
+      <button type="button" [class.active]="mode === 'signup'" (click)="setMode('signup')">Sign Up</button>
+    </div>
+
+    <h1>{{ mode === 'login' ? 'Sign in to Gamebox' : 'Create your account' }}</h1>
+    <p class="subtitle">
+      {{ mode === 'login'
+        ? 'Use your email and password to sign in.'
+        : 'Enter an email, username, and password to create a new account.' }}
+    </p>
+
+    <form (ngSubmit)="submit()" class="auth-form">
+      <div *ngIf="mode === 'signup'" class="field">
+        <label for="signupUsername">Username</label>
+        <input id="signupUsername" name="signupUsername" type="text" required minlength="3" [(ngModel)]="signupUsername" />
+      </div>
+
+      <div *ngIf="mode === 'login'" class="field">
+        <label for="loginEmail">Email</label>
+        <input
+          id="loginEmail"
+          name="loginEmail"
+          type="email"
+          required
+          [(ngModel)]="loginEmail"
+        />
+      </div>
+      <div *ngIf="mode === 'signup'" class="field">
+        <label for="signupEmail">Email</label>
+        <input
+          id="signupEmail"
+          name="signupEmail"
+          type="email"
+          required
+          [(ngModel)]="signupEmail"
+        />
+      </div>
+
+      <div *ngIf="mode === 'login'" class="field">
+        <label for="loginPassword">Password</label>
+        <input
+          id="loginPassword"
+          name="loginPassword"
+          type="password"
+          required
+          minlength="6"
+          [(ngModel)]="loginPassword"
+        />
+      </div>
+      <div *ngIf="mode === 'signup'" class="field">
+        <label for="signupPassword">Password</label>
+        <input
+          id="signupPassword"
+          name="signupPassword"
+          type="password"
+          required
+          minlength="6"
+          [(ngModel)]="signupPassword"
+        />
+      </div>
+
+      <button type="submit" class="submit-button">
+        {{ mode === 'login' ? 'Login' : 'Create Account' }}
+      </button>
+    </form>
+
+    <p class="message" [class.success]="isSuccess" [class.error]="!isSuccess && message">
+      {{ message }}
+    </p>
+
+    <p class="switch-line">
+      <span>
+        {{ mode === 'login' ? 'Need an account?' : 'Already have one?' }}
+      </span>
+      <button type="button" class="switch-button" (click)="setMode(mode === 'login' ? 'signup' : 'login')">
+        {{ mode === 'login' ? 'Sign Up' : 'Login' }}
+      </button>
+    </p>
+
+    <a routerLink="/" class="back-link">Back to home</a>
+  </div>
+</div>
